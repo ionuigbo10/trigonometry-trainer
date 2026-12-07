@@ -30,9 +30,15 @@ const questions = [
 const form = document.querySelector("#answer-form");
 const answerInput = document.querySelector("#answer");
 const feedback = document.querySelector("#feedback");
+const score = document.querySelector("#score");
 
 const nextButton = document.querySelector("#next-question");
+const correctQuestionIndexes = new Set();
 let questionIndex = 0;
+
+function showScore() {
+  score.textContent = `Score: ${correctQuestionIndexes.size} / ${questions.length}`;
+}
 
 function showQuestion() {
   const question = questions[questionIndex];
@@ -53,6 +59,10 @@ function showQuestion() {
 
 nextButton.addEventListener("click", () => {
   questionIndex = (questionIndex + 1) % questions.length;
+  if (questionIndex === 0) {
+    correctQuestionIndexes.clear();
+    showScore();
+  }
   showQuestion();
   answerInput.focus();
 });
@@ -65,6 +75,8 @@ form.addEventListener("submit", (event) => {
   const learnerAnswer = answerInput.valueAsNumber;
 
   if (learnerAnswer === question.correctAnswer) {
+    correctQuestionIndexes.add(questionIndex);
+    showScore();
     feedback.textContent = `Correct! ${question.explanation}`;
   } else {
     feedback.textContent = `Try again. ${question.hint}`;
@@ -72,3 +84,4 @@ form.addEventListener("submit", (event) => {
 });
 
 showQuestion();
+showScore();
