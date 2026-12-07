@@ -37,40 +37,6 @@
         <p id="feedback" role="status"></p>
         <button type="button" id="next-question">Next question</button>
       </section>
-      <section class="question-card calculator" aria-labelledby="calculator-title">
-        <h2 id="calculator-title">Calculator</h2>
-        <form id="calculator-form">
-          <div class="calculator-fields">
-            <div>
-              <label for="calculator-operation">Operation</label>
-              <select id="calculator-operation">
-                <option value="add">Add (+)</option>
-                <option value="subtract">Subtract (−)</option>
-                <option value="multiply">Multiply (×)</option>
-                <option value="divide">Divide (÷)</option>
-                <option value="square">Square (x²)</option>
-                <option value="sqrt">Square root (√)</option>
-                <option value="sin">Sine (degrees)</option>
-                <option value="cos">Cosine (degrees)</option>
-                <option value="tan">Tangent (degrees)</option>
-                <option value="asin">Inverse sine (sin⁻¹)</option>
-                <option value="acos">Inverse cosine (cos⁻¹)</option>
-                <option value="atan">Inverse tangent (tan⁻¹)</option>
-              </select>
-            </div>
-            <div>
-              <label for="calculator-first" id="calculator-first-label">First number</label>
-              <input type="number" id="calculator-first" step="any" inputmode="decimal" required />
-            </div>
-            <div id="calculator-second-field">
-              <label for="calculator-second">Second number</label>
-              <input type="number" id="calculator-second" step="any" inputmode="decimal" required />
-            </div>
-          </div>
-          <button type="submit">Calculate</button>
-          <p><output id="calculator-result" for="calculator-first calculator-operation calculator-second"></output></p>
-        </form>
-      </section>
     </main>
   </body>
 </html>
