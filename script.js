@@ -253,10 +253,12 @@ function showQuestion() {
 }
 
 nextButton.addEventListener("click", () => {
-  questionIndex = (questionIndex + 1) % questions.length;
-  if (questionIndex === 0) {
+  if (questionIndex === questions.length - 1) {
+    questionIndex = 0;
     correctQuestionIndexes.clear();
     showScore();
+  } else {
+    questionIndex += 1;
   }
   showQuestion();
   answerInput.focus();
