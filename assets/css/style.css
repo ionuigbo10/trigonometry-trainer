@@ -108,3 +108,19 @@ button {
   background: white;
   color: #373174;
 }
+
+.calculator {
+  margin-top: 1rem;
+}
+
+.calculator-fields {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.calculator form > p {
+  margin-bottom: 0;
+  min-height: 1.5em;
+}

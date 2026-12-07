@@ -241,3 +241,54 @@ form.addEventListener("submit", (event) => {
 
 showQuestion();
 showScore();
+
+const calculatorForm = document.querySelector("#calculator-form");
+const operationInput = document.querySelector("#calculator-operation");
+const firstNumber = document.querySelector("#calculator-first");
+const firstNumberLabel = document.querySelector("#calculator-first-label");
+const secondNumber = document.querySelector("#calculator-second");
+const secondNumberField = document.querySelector("#calculator-second-field");
+const calculatorResult = document.querySelector("#calculator-result");
+
+const operations = {
+  add: { label: "First number", usesSecondNumber: true, calculate: (a, b) => a + b },
+  subtract: { label: "First number", usesSecondNumber: true, calculate: (a, b) => a - b },
+  multiply: { label: "First number", usesSecondNumber: true, calculate: (a, b) => a * b },
+  divide: { label: "First number", usesSecondNumber: true, calculate: (a, b) => a / b },
+  square: { label: "Number", calculate: (a) => a ** 2 },
+  sqrt: { label: "Number", calculate: Math.sqrt },
+  sin: { label: "Angle (degrees)", calculate: (a) => a % 180 === 0 ? 0 : Math.sin(toRadians(a)) },
+  cos: { label: "Angle (degrees)", calculate: (a) => Math.abs(a % 180) === 90 ? 0 : Math.cos(toRadians(a)) },
+  tan: {
+    label: "Angle (degrees)",
+    calculate: (a) => Math.abs(a % 180) === 90 ? NaN : Math.tan(toRadians(a)),
+  },
+};
+
+function toRadians(degrees) {
+  return (degrees % 360) * Math.PI / 180;
+}
+
+function showCalculatorFields() {
+  const operation = operations[operationInput.value];
+  firstNumberLabel.textContent = operation.label;
+  secondNumberField.hidden = !operation.usesSecondNumber;
+  secondNumber.disabled = secondNumberField.hidden;
+}
+
+operationInput.addEventListener("change", showCalculatorFields);
+calculatorForm.addEventListener("input", () => {
+  calculatorResult.value = "";
+});
+
+calculatorForm.addEventListener("submit", (event) => {
+  event.preventDefault();
+  const operation = operations[operationInput.value];
+  const result = operation.calculate(firstNumber.valueAsNumber, secondNumber.valueAsNumber);
+
+  calculatorResult.value = Number.isFinite(result)
+    ? `Result: ${Number(result.toPrecision(12))}`
+    : "This calculation has no finite real result.";
+});
+
+showCalculatorFields();
