@@ -13,27 +13,28 @@
     </header>
     <main>
       <section class="question-card" aria-labelledby="question">
-        <h2 id="question">Question 1 · Pythagoras</h2>
-        <p id="question-prompt">Find the length of the hypotenuse.</p>
+        <h2 id="question"></h2>
+        <p id="question-prompt"></p>
 
         <svg class="triangle" viewBox="0 0 320 235" role="img" aria-labelledby="diagram-title">
-          <title id="diagram-title">Right-angled triangle with legs of 3 cm and 4 cm</title>
+          <title id="diagram-title"></title>
           <polygon points="35,185 235,185 235,35" />
           <path d="M217 185 V167 H235" />
           <text id="angle-label" x="88" y="177"></text>
-          <text id="base-label" x="135" y="213" text-anchor="middle">4 cm</text>
-          <text id="vertical-label" x="247" y="116">3 cm</text>
-          <text id="hypotenuse-label" x="120" y="97" text-anchor="middle">? cm</text>
+          <text id="base-label" x="135" y="213" text-anchor="middle"></text>
+          <text id="vertical-label" x="247" y="116"></text>
+          <text id="hypotenuse-label" x="120" y="97" text-anchor="middle"></text>
         </svg>
 
         <form id="answer-form">
-          <label for="answer" id="answer-label">Your answer (cm)</label>
+          <label for="answer" id="answer-label"></label>
           <div class="answer-controls">
             <input type="number" id="answer" step="any" inputmode="decimal" required aria-describedby="feedback" />
             <button type="submit">Check answer</button>
           </div>
         </form>
         <p id="feedback" role="status"></p>
+        <button type="button" id="next-question">Next question</button>
       </section>
     </main>
   </body>

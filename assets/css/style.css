@@ -102,3 +102,9 @@ button {
   min-height: 1.5em;
   margin-bottom: 0;
 }
+
+#next-question {
+  margin-top: 1rem;
+  background: white;
+  color: #373174;
+}
