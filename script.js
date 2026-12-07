@@ -181,6 +181,45 @@ const questions = [
     explanation: "Opposite = 9 × tan 45° = 9 cm.",
     hint: "Use TOA. Multiply the adjacent side by tan 45°.",
   },
+  {
+    topic: "SOHCAHTOA · Inverse sine",
+    prompt: "Find θ to the nearest degree.",
+    diagramDescription: "Right-angled triangle with angle θ at the left, a 6 cm opposite side and a 10 cm hypotenuse.",
+    angleLabel: "θ",
+    baseLabel: "",
+    verticalLabel: "6 cm",
+    hypotenuseLabel: "10 cm",
+    correctAnswer: 37,
+    answerLabel: "Your answer (degrees)",
+    explanation: "θ = sin⁻¹(6 ÷ 10) ≈ 36.87°, which rounds to 37°.",
+    hint: "Divide the opposite side by the hypotenuse. Apply inverse sine to that ratio, then round.",
+  },
+  {
+    topic: "SOHCAHTOA · Inverse cosine",
+    prompt: "Find θ to 1 decimal place.",
+    diagramDescription: "Right-angled triangle with angle θ at the left, a 12 cm adjacent side and a 13 cm hypotenuse.",
+    angleLabel: "θ",
+    baseLabel: "12 cm",
+    verticalLabel: "",
+    hypotenuseLabel: "13 cm",
+    correctAnswer: 22.6,
+    answerLabel: "Your answer (degrees)",
+    explanation: "θ = cos⁻¹(12 ÷ 13) ≈ 22.62°, which rounds to 22.6°.",
+    hint: "Divide the adjacent side by the hypotenuse. Apply inverse cosine to that ratio, then round.",
+  },
+  {
+    topic: "SOHCAHTOA · Inverse tangent",
+    prompt: "Find θ to 2 decimal places.",
+    diagramDescription: "Right-angled triangle with angle θ at the left, a 7 cm opposite side and a 10 cm adjacent side.",
+    angleLabel: "θ",
+    baseLabel: "10 cm",
+    verticalLabel: "7 cm",
+    hypotenuseLabel: "",
+    correctAnswer: 34.99,
+    answerLabel: "Your answer (degrees)",
+    explanation: "θ = tan⁻¹(7 ÷ 10) ≈ 34.992°, which rounds to 34.99°.",
+    hint: "Divide the opposite side by the adjacent side. Apply inverse tangent to that ratio, then round.",
+  },
 ];
 
 const form = document.querySelector("#answer-form");
@@ -263,10 +302,17 @@ const operations = {
     label: "Angle (degrees)",
     calculate: (a) => Math.abs(a % 180) === 90 ? NaN : Math.tan(toRadians(a)),
   },
+  asin: { label: "Ratio", resultUnit: "°", calculate: (a) => toDegrees(Math.asin(a)) },
+  acos: { label: "Ratio", resultUnit: "°", calculate: (a) => toDegrees(Math.acos(a)) },
+  atan: { label: "Ratio", resultUnit: "°", calculate: (a) => toDegrees(Math.atan(a)) },
 };
 
 function toRadians(degrees) {
   return (degrees % 360) * Math.PI / 180;
+}
+
+function toDegrees(radians) {
+  return radians * 180 / Math.PI;
 }
 
 function showCalculatorFields() {
@@ -287,7 +333,7 @@ calculatorForm.addEventListener("submit", (event) => {
   const result = operation.calculate(firstNumber.valueAsNumber, secondNumber.valueAsNumber);
 
   calculatorResult.value = Number.isFinite(result)
-    ? `Result: ${Number(result.toPrecision(12))}`
+    ? `Result: ${Number(result.toPrecision(12))}${operation.resultUnit ?? ""}`
     : "This calculation has no finite real result.";
 });
 
