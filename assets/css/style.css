@@ -1,0 +1,104 @@
+body {
+  margin: 0;
+  background: #f3f5fc;
+  color: #1c2440;
+  font-family: system-ui, sans-serif;
+  line-height: 1.5;
+}
+
+header {
+  padding: 1.25rem;
+  background: #25205c;
+  color: white;
+  text-align: center;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(1.5rem, 4vw, 2rem);
+}
+
+main {
+  max-width: 35rem;
+  margin: 2rem auto;
+  padding: 0 1rem;
+}
+
+.question-card {
+  padding: clamp(1rem, 4vw, 2rem);
+  border: 1px solid #d6d9e9;
+  border-radius: 1rem;
+  background: white;
+}
+
+h2 {
+  margin-top: 0;
+}
+
+.triangle {
+  display: block;
+  width: min(100%, 21rem);
+  margin: 1rem auto;
+}
+
+.triangle polygon {
+  fill: #e2e7ff;
+}
+
+.triangle polygon,
+.triangle path {
+  stroke: #3e3986;
+  stroke-width: 2;
+}
+
+.triangle path {
+  fill: none;
+}
+
+.triangle text {
+  fill: #25205c;
+  font-weight: 600;
+}
+
+label {
+  display: block;
+  margin-bottom: 0.4rem;
+  font-weight: 600;
+}
+
+.answer-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+input,
+select,
+button {
+  box-sizing: border-box;
+  padding: 0.55rem 0.75rem;
+  border: 1px solid #676b86;
+  border-radius: 0.4rem;
+  font: inherit;
+}
+
+input {
+  width: 9rem;
+  max-width: 100%;
+}
+
+button {
+  background: #373174;
+  color: white;
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 3px solid #6556b3;
+  outline-offset: 3px;
+}
+
+#feedback {
+  min-height: 1.5em;
+  margin-bottom: 0;
+}
